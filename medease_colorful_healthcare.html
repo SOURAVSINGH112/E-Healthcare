@@ -1,0 +1,815 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f7f9fb;color:#1a1a2e}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#fff;border-bottom:1px solid #e8edf3;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{width:32px;height:32px;background:linear-gradient(135deg,#0f9d6e,#0d7a57);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:18px;height:18px;fill:white}
+.logo-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#0d7a57;letter-spacing:-0.3px}
+.logo-name span{color:#1a1a2e}
+.nav-links{display:flex;gap:2px}
+.nav-btn{padding:7px 13px;border-radius:8px;border:none;background:none;font-size:12.5px;cursor:pointer;color:#555;font-family:'DM Sans',sans-serif;transition:.15s all}
+.nav-btn:hover{background:#f0faf5;color:#0d7a57}
+.nav-btn.active{background:#0d7a57;color:#fff;font-weight:500}
+.nav-r{display:flex;gap:8px;align-items:center}
+.sos-nav{background:#e8321c;color:#fff;border:none;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.3px}
+.av{width:32px;height:32px;border-radius:50%;background:#e1f5ee;color:#0d7a57;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #9fe1cb;cursor:pointer}
+
+.page{display:none;padding:0 0 32px}
+.page.on{display:block}
+
+/* ===== HOME ===== */
+.hero-band{background:linear-gradient(120deg,#0f9d6e 0%,#0d7a57 55%,#085041 100%);padding:32px 24px 0;display:grid;grid-template-columns:1fr 260px;gap:16px;overflow:hidden}
+.hero-text{padding-bottom:28px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 12px;margin-bottom:14px;font-size:11px;color:#b2f0d8;letter-spacing:.5px}
+.hero-h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:400;color:#fff;line-height:1.2;margin-bottom:10px}
+.hero-h1 em{font-style:italic;color:#9fe1cb}
+.hero-sub{font-size:13px;color:#b2f0d8;margin-bottom:20px;line-height:1.6}
+.hero-actions{display:flex;gap:10px}
+.btn-w{background:#fff;color:#0d7a57;border:none;border-radius:9px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-w:hover{background:#e1f5ee}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:9px;padding:10px 20px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn-ghost:hover{background:rgba(255,255,255,.25)}
+.hero-img-col{display:flex;align-items:flex-end;justify-content:center}
+.hero-illustration{width:220px;height:180px;border-radius:12px 12px 0 0;overflow:hidden;background:#0b6647}
+.hero-illustration img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.92}
+.hero-stats-bar{background:#fff;margin:0 24px;border-radius:0 0 12px 12px;padding:14px 20px;display:flex;gap:0;border:1px solid #e8edf3;border-top:none}
+.stat-item{flex:1;text-align:center;border-right:1px solid #e8edf3}
+.stat-item:last-child{border:none}
+.stat-n{font-size:20px;font-weight:700;color:#0d7a57}
+.stat-l{font-size:11px;color:#888;margin-top:1px}
+
+.home-body{padding:20px 24px 0}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-title{font-size:16px;font-weight:600;color:#1a1a2e}
+.sec-link{font-size:12px;color:#0d7a57;cursor:pointer;text-decoration:none}
+
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.feat-card{border-radius:14px;padding:18px 14px;cursor:pointer;transition:.2s all;border:1.5px solid transparent}
+.feat-card:hover{transform:translateY(-2px)}
+.feat-card.teal{background:#e1f5ee;border-color:#9fe1cb}
+.feat-card.blue{background:#e6f1fb;border-color:#b5d4f4}
+.feat-card.coral{background:#faece7;border-color:#f5c4b3}
+.feat-card.purple{background:#eeedfe;border-color:#cecbf6}
+.feat-icon-wrap{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.feat-icon-wrap img{width:26px;height:26px;object-fit:contain}
+.feat-card h3{font-size:13px;font-weight:600;margin-bottom:3px}
+.feat-card p{font-size:11px;color:#666;line-height:1.5}
+
+.docs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.doc-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e8edf3;cursor:pointer;transition:.2s all}
+.doc-card:hover{border-color:#9fe1cb;transform:translateY(-1px)}
+.doc-card-img{height:100px;overflow:hidden;position:relative}
+.doc-card-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.doc-card-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px}
+.doc-avail{position:absolute;top:8px;right:8px;background:#0d7a57;color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:.3px}
+.doc-avail.soon{background:#ba7517}
+.doc-body{padding:10px 12px}
+.doc-name{font-size:13px;font-weight:600;color:#1a1a2e}
+.doc-spec{font-size:11px;color:#888;margin-top:1px}
+.doc-stars{color:#e9a500;font-size:11px;margin-top:4px}
+.doc-fee{font-size:12px;font-weight:600;color:#0d7a57;margin-top:4px}
+
+.notif-list{background:#fff;border-radius:14px;border:1px solid #e8edf3;overflow:hidden}
+.notif-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f3f5f7}
+.notif-row:last-child{border:none}
+.notif-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.notif-body{flex:1}
+.notif-title{font-size:13px;font-weight:500;color:#1a1a2e}
+.notif-sub{font-size:11px;color:#888;margin-top:1px}
+.notif-time{font-size:10px;color:#aaa;white-space:nowrap}
+
+/* ===== CONSULT ===== */
+.consult-wrap{display:grid;grid-template-columns:1fr 300px;gap:0}
+.consult-main{padding:20px 20px 20px 24px}
+.page-hd{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:#1a1a2e;margin-bottom:16px}
+.page-hd em{color:#0d7a57;font-style:italic}
+.video-box{background:linear-gradient(145deg,#0b5e40,#0d7a57);border-radius:16px;overflow:hidden;position:relative;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vid-overlay{text-align:center;padding:24px}
+.vid-avatar{width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto 12px;border:3px solid rgba(255,255,255,.3)}
+.vid-avatar img{width:100%;height:100%;object-fit:cover}
+.vid-name{font-size:15px;font-weight:600;color:#fff;margin-bottom:2px}
+.vid-spec{font-size:12px;color:#9fe1cb;margin-bottom:16px}
+.vid-ctrls{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.vctrl{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#fff;transition:.15s}
+.vctrl:hover{background:rgba(255,255,255,.25)}
+.vctrl.red{background:#e8321c;border-color:#e8321c}
+.vid-call-btn{background:#fff;color:#0d7a57;border:none;border-radius:10px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+.live-pill{position:absolute;top:12px;left:12px;background:#e8321c;color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:12px;letter-spacing:.5px;display:none}
+.live-pill.show{display:block}
+.chat-box{border:1px solid #e8edf3;border-radius:12px;background:#fafbfd;padding:10px;min-height:120px;max-height:150px;overflow-y:auto;margin-top:14px}
+.cmsg{font-size:12px;padding:4px 0;color:#555;line-height:1.5}
+.cmsg strong{color:#1a1a2e;font-weight:600}
+.chat-row{display:flex;gap:8px;margin-top:10px}
+.chat-in{flex:1;border:1px solid #dde3ea;border-radius:8px;padding:8px 12px;font-size:12px;font-family:'DM Sans',sans-serif;background:#fff;color:#1a1a2e;outline:none}
+.chat-in:focus{border-color:#0d7a57}
+.chat-go{background:#0d7a57;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer}
+
+.consult-sidebar{background:#f7f9fb;border-left:1px solid #e8edf3;padding:20px 16px}
+.sidebar-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:12px}
+.slot{background:#fff;border:1px solid #e8edf3;border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.slot:hover,.slot.sel{border-color:#0d7a57;background:#f0faf6}
+.slot-time{font-size:11px;font-weight:700;color:#0d7a57;margin-bottom:2px}
+.slot-doc{font-size:13px;font-weight:500;color:#1a1a2e}
+.slot-sp{font-size:11px;color:#888}
+.slot-img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #e1f5ee;flex-shrink:0}
+.slot-row{display:flex;align-items:center;gap:8px}
+
+/* ===== PHARMACY ===== */
+.pharm-wrap{padding:20px 24px}
+.pharm-banner{background:linear-gradient(120deg,#185fa5,#378add);border-radius:14px;padding:18px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.pb-text h3{font-size:17px;font-weight:700;color:#fff;margin-bottom:4px}
+.pb-text p{font-size:12px;color:#b5d4f4}
+.pb-badge{background:rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:8px 16px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.3)}
+.pb-img{width:80px;height:60px;object-fit:contain;opacity:.9}
+.pharm-layout{display:grid;grid-template-columns:1fr 260px;gap:16px}
+.search-row{display:flex;gap:8px;margin-bottom:14px}
+.srch{flex:1;border:1px solid #dde3ea;border-radius:9px;padding:9px 14px;font-size:13px;background:#fff;color:#1a1a2e;outline:none;font-family:'DM Sans',sans-serif}
+.srch:focus{border-color:#0d7a57}
+.cat-btn{background:#fff;border:1px solid #e8edf3;border-radius:9px;padding:9px 13px;font-size:12px;cursor:pointer;color:#555;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:.15s}
+.cat-btn:hover{border-color:#0d7a57;color:#0d7a57}
+.med-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.med-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e8edf3;transition:.15s}
+.med-card:hover{border-color:#9fe1cb}
+.med-img-area{height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+.med-badge{position:absolute;top:6px;right:6px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px}
+.instock{background:#e1f5ee;color:#085041}
+.lowstock{background:#faeeda;color:#633806}
+.med-body{padding:10px 12px}
+.med-name{font-size:12px;font-weight:600;color:#1a1a2e;margin-bottom:1px}
+.med-type{font-size:10px;color:#888;margin-bottom:6px}
+.med-footer{display:flex;align-items:center;justify-content:space-between}
+.med-price{font-size:14px;font-weight:700;color:#0d7a57}
+.add-btn{background:#0d7a57;color:#fff;border:none;border-radius:7px;padding:5px 11px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.add-btn:hover{background:#085041}
+.cart-box{background:#fff;border-radius:14px;border:1px solid #e8edf3;padding:16px;position:sticky;top:60px}
+.cart-hd{font-size:14px;font-weight:600;margin-bottom:12px;color:#1a1a2e}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3f5f7;font-size:12px}
+.ci-name{color:#333;flex:1}
+.ci-price{color:#0d7a57;font-weight:600;margin:0 8px}
+.ci-rm{background:none;border:none;color:#ccc;cursor:pointer;font-size:14px;padding:0}
+.ci-rm:hover{color:#e8321c}
+.cart-total{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:12px 0 8px;color:#1a1a2e}
+.co-btn{width:100%;background:#0d7a57;color:#fff;border:none;border-radius:10px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.co-btn:hover{background:#085041}
+.delivery-tag{margin-top:12px;background:#e1f5ee;border-radius:8px;padding:10px;border:1px solid #9fe1cb}
+.delivery-tag p{font-size:11px;color:#0d7a57;line-height:1.6}
+
+/* ===== EMERGENCY ===== */
+.emerg-wrap{padding:20px 24px}
+.emerg-hero-band{background:linear-gradient(120deg,#b8200c,#e8321c,#ff5c45);border-radius:16px;padding:28px 24px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+.emerg-hero-band::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:rgba(255,255,255,.06);border-radius:50%}
+.emerg-hero-band::after{content:'';position:absolute;bottom:-20px;left:-20px;width:100px;height:100px;background:rgba(255,255,255,.05);border-radius:50%}
+.emerg-hero-band h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:#fff;margin-bottom:6px}
+.emerg-hero-band p{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:20px}
+.sos-ring{width:90px;height:90px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer;transition:.15s;border:4px solid rgba(255,255,255,.4)}
+.sos-ring:hover{transform:scale(1.07)}
+.sos-ring.pulse{animation:sosP 1.1s infinite}
+@keyframes sosP{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 18px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.sos-label{font-size:18px;font-weight:800;color:#e8321c}
+.sos-status{font-size:12px;color:rgba(255,255,255,.85);margin-top:12px;min-height:16px}
+.emerg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.emerg-card{background:#fff;border-radius:14px;border:1px solid #e8edf3;padding:16px;text-align:center;cursor:pointer;transition:.2s all}
+.emerg-card:hover{transform:translateY(-2px);border-color:#f0997b}
+.emerg-card-img{width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid #f3f5f7}
+.emerg-card-img img{width:100%;height:100%;object-fit:cover}
+.emerg-card-icon{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.emerg-card h4{font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:3px}
+.emerg-card p{font-size:11px;color:#888}
+.emerg-status{background:#fff;border-radius:14px;border:1px solid #e8edf3;padding:16px}
+.es-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:12px}
+.es-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f3f5f7}
+.es-row:last-child{border:none}
+.es-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.es-label{font-size:12px;color:#555;flex:1}
+.es-val{font-size:12px;font-weight:600;color:#1a1a2e}
+
+/* ===== RECORDS ===== */
+.records-wrap{padding:20px 24px}
+.vitals-banner{background:linear-gradient(120deg,#534ab7,#7f77dd);border-radius:16px;padding:18px 20px;margin-bottom:20px;display:flex;align-items:center;gap:20px}
+.vb-img{width:90px;height:70px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.vb-img img{width:100%;height:100%;object-fit:cover}
+.vb-content{flex:1}
+.vb-content h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
+.vb-vitals{display:flex;gap:12px}
+.vb-stat{text-align:center;background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px}
+.vb-stat-n{font-size:14px;font-weight:700;color:#fff}
+.vb-stat-l{font-size:10px;color:#cecbf6}
+.records-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.rec-card{background:#fff;border-radius:14px;border:1px solid #e8edf3;padding:14px}
+.rec-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rec-title{font-size:13px;font-weight:600;color:#1a1a2e}
+.rec-date{font-size:10px;color:#aaa}
+.tline{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.tdot{width:7px;height:7px;border-radius:50%;background:#0d7a57;flex-shrink:0;margin-top:4px}
+.ttext strong{font-size:12px;font-weight:600;color:#1a1a2e;display:block}
+.ttext span{font-size:11px;color:#888}
+.med-row{display:flex;justify-content:space-between;padding:7px 10px;background:#f7f9fb;border-radius:7px;font-size:12px;margin-bottom:5px}
+.med-row span:last-child{color:#0d7a57;font-weight:600}
+.lab-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f7f9fb;border-radius:7px;font-size:12px;margin-bottom:5px}
+.ai-card{background:linear-gradient(120deg,#0f9d6e,#0d7a57);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.ai-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ai-body{flex:1}
+.ai-body h4{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px}
+.ai-body p{font-size:12px;color:#b2f0d8;line-height:1.6}
+
+/* ===== PLANS ===== */
+.plans-wrap{padding:20px 24px}
+.plans-banner{background:linear-gradient(120deg,#2c2a5e,#534ab7);border-radius:16px;padding:22px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between}
+.plans-banner-text h2{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:6px}
+.plans-banner-text p{font-size:13px;color:#cecbf6}
+.plans-banner-img{width:100px;height:70px;object-fit:contain;opacity:.8}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.plan-card{background:#fff;border-radius:16px;border:1px solid #e8edf3;padding:22px 18px;position:relative;transition:.2s}
+.plan-card.feat{border:2px solid #0d7a57}
+.plan-top-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#0d7a57;color:#fff;font-size:10px;font-weight:700;padding:4px 14px;border-radius:12px;white-space:nowrap;letter-spacing:.3px}
+.plan-name{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.plan-icon{font-size:24px;margin-bottom:8px;display:block}
+.plan-amt{font-family:'Playfair Display',serif;font-size:28px;color:#0d7a57;margin-bottom:2px}
+.plan-per{font-size:12px;color:#888;margin-bottom:4px}
+.plan-save{font-size:11px;color:#0d7a57;font-weight:600;background:#e1f5ee;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:14px}
+.plan-feats{list-style:none;margin-bottom:16px}
+.plan-feats li{font-size:12px;color:#555;padding:5px 0;border-bottom:1px solid #f3f5f7;display:flex;align-items:center;gap:7px;line-height:1.4}
+.plan-feats li:last-child{border:none}
+.plan-check{width:16px;height:16px;border-radius:50%;background:#e1f5ee;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;color:#0d7a57}
+.plan-cta{width:100%;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s}
+.plan-cta.out{background:transparent;border:1.5px solid #0d7a57;color:#0d7a57}
+.plan-cta.out:hover{background:#e1f5ee}
+.plan-cta.fill{background:#0d7a57;border:none;color:#fff}
+.plan-cta.fill:hover{background:#085041}
+.current-plan{background:#fff;border-radius:14px;border:1px solid #e8edf3;padding:18px;display:flex;gap:16px;align-items:center}
+.cp-badge{background:#e1f5ee;border-radius:10px;padding:10px 14px;text-align:center;flex-shrink:0}
+.cp-badge-name{font-size:11px;color:#0d7a57;font-weight:700}
+.cp-badge-icon{font-size:22px;margin-top:4px}
+.cp-body{flex:1}
+.cp-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:4px}
+.cp-sub{font-size:12px;color:#888;margin-bottom:10px}
+.prog-bar{background:#f3f5f7;border-radius:6px;height:7px;overflow:hidden;margin-bottom:4px}
+.prog-fill{height:100%;border-radius:6px;background:#0d7a57}
+.prog-lbl{font-size:11px;color:#888;display:flex;justify-content:space-between}
+</style>
+
+<h2 class="sr-only">MedEase E-Healthcare Platform — colorful redesign with images</h2>
+
+<div>
+<nav>
+  <div class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 18 18"><path d="M9 2a1 1 0 0 0-1 1v3H5a1 1 0 0 0 0 2h3v3a1 1 0 0 0 2 0V8h3a1 1 0 0 0 0-2h-3V3a1 1 0 0 0-1-1z"/></svg></div>
+    <span class="logo-name"><span>Med</span>Ease</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="go('home')">Home</button>
+    <button class="nav-btn" onclick="go('consult')">Consult</button>
+    <button class="nav-btn" onclick="go('pharmacy')">Pharmacy</button>
+    <button class="nav-btn" onclick="go('records')">Records</button>
+    <button class="nav-btn" onclick="go('plans')">Plans</button>
+  </div>
+  <div class="nav-r">
+    <button class="sos-nav" onclick="go('emergency')">🚨 Emergency</button>
+    <div class="av">RK</div>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div class="page on" id="pg-home">
+  <div class="hero-band">
+    <div class="hero-text">
+      <div class="hero-eyebrow">✦ Trusted by 50,000+ patients</div>
+      <h1 class="hero-h1">Healthcare <em>reimagined</em><br>for you</h1>
+      <p class="hero-sub">Connect with top doctors, order medicines,<br>track your health — all in one beautiful place.</p>
+      <div class="hero-actions">
+        <button class="btn-w" onclick="go('consult')">Book a Consultation</button>
+        <button class="btn-ghost" onclick="go('pharmacy')">Order Medicine</button>
+      </div>
+    </div>
+    <div class="hero-img-col">
+      <div class="hero-illustration">
+        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=440&h=360&fit=crop&crop=top" alt="Doctor with patient">
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats-bar">
+    <div class="stat-item"><div class="stat-n">1,200+</div><div class="stat-l">Certified Doctors</div></div>
+    <div class="stat-item"><div class="stat-n">50K+</div><div class="stat-l">Happy Patients</div></div>
+    <div class="stat-item"><div class="stat-n">4.8★</div><div class="stat-l">Average Rating</div></div>
+    <div class="stat-item"><div class="stat-n">24/7</div><div class="stat-l">Emergency Care</div></div>
+  </div>
+
+  <div class="home-body">
+    <div class="sec-hd"><span class="sec-title">Quick access</span></div>
+    <div class="feat-grid">
+      <div class="feat-card teal" onclick="go('consult')">
+        <div class="feat-icon-wrap" style="background:#9fe1cb">
+          <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f4f9.png" alt="video">
+        </div>
+        <h3 style="color:#085041">Video Consult</h3>
+        <p>Real-time HD calls with specialists</p>
+      </div>
+      <div class="feat-card blue" onclick="go('pharmacy')">
+        <div class="feat-icon-wrap" style="background:#b5d4f4">
+          <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f48a.png" alt="pill">
+        </div>
+        <h3 style="color:#0c447c">Pharmacy</h3>
+        <p>Door delivery in 2–4 hours</p>
+      </div>
+      <div class="feat-card coral" onclick="go('emergency')">
+        <div class="feat-icon-wrap" style="background:#f5c4b3">
+          <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f691.png" alt="ambulance">
+        </div>
+        <h3 style="color:#712b13">Emergency</h3>
+        <p>SOS & urgent care 24/7</p>
+      </div>
+      <div class="feat-card purple" onclick="go('plans')">
+        <div class="feat-icon-wrap" style="background:#cecbf6">
+          <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/2665.png" alt="heart">
+        </div>
+        <h3 style="color:#3c3489">Health Plans</h3>
+        <p>Monthly & annual subscriptions</p>
+      </div>
+    </div>
+
+    <div class="sec-hd" style="margin-top:4px"><span class="sec-title">Doctors available now</span><a class="sec-link">View all →</a></div>
+    <div class="docs-grid">
+      <div class="doc-card" onclick="go('consult')">
+        <div class="doc-card-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=200&fit=crop&crop=top" alt="Dr Rohit">
+          <div class="doc-avail">● Available</div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Rohit Sharma</div>
+          <div class="doc-spec">Cardiologist · 12 yrs exp</div>
+          <div class="doc-stars">★★★★★ 4.9</div>
+          <div class="doc-fee">₹499 / consult</div>
+        </div>
+      </div>
+      <div class="doc-card" onclick="go('consult')">
+        <div class="doc-card-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=200&fit=crop&crop=top" alt="Dr Ananya">
+          <div class="doc-avail">● Available</div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Ananya Patel</div>
+          <div class="doc-spec">General Physician · 8 yrs</div>
+          <div class="doc-stars">★★★★★ 4.8</div>
+          <div class="doc-fee">₹299 / consult</div>
+        </div>
+      </div>
+      <div class="doc-card" onclick="go('consult')">
+        <div class="doc-card-img">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&h=200&fit=crop&crop=top" alt="Dr Meera">
+          <div class="doc-avail soon">● In 20 min</div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Meera Krishnan</div>
+          <div class="doc-spec">Dermatologist · 10 yrs</div>
+          <div class="doc-stars">★★★★☆ 4.6</div>
+          <div class="doc-fee">₹399 / consult</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-hd"><span class="sec-title">Notifications</span></div>
+    <div class="notif-list">
+      <div class="notif-row">
+        <div class="notif-ic" style="background:#e1f5ee"><img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f48a.png" style="width:18px;height:18px" alt="pill"></div>
+        <div class="notif-body"><div class="notif-title">Medicine reminder</div><div class="notif-sub">Metformin 500mg — 8:00 PM tonight</div></div>
+        <div class="notif-time">2h ago</div>
+      </div>
+      <div class="notif-row">
+        <div class="notif-ic" style="background:#e6f1fb"><img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f4cb.png" style="width:18px;height:18px" alt="clipboard"></div>
+        <div class="notif-body"><div class="notif-title">Lab report ready</div><div class="notif-sub">Blood CBC test results are available</div></div>
+        <div class="notif-time">1d ago</div>
+      </div>
+      <div class="notif-row" style="border:none">
+        <div class="notif-ic" style="background:#eeedfe"><img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f4c5.png" style="width:18px;height:18px" alt="calendar"></div>
+        <div class="notif-body"><div class="notif-title">Upcoming appointment</div><div class="notif-sub">Dr. Rohit Sharma — Tomorrow, 11:00 AM</div></div>
+        <div class="notif-time">Just now</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONSULT ===== -->
+<div class="page" id="pg-consult">
+  <div class="consult-wrap">
+    <div class="consult-main">
+      <p class="page-hd">Video <em>Consultation</em></p>
+      <div class="video-box" id="vbox">
+        <div class="live-pill" id="lpill">● LIVE</div>
+        <div id="vpre" class="vid-overlay">
+          <div class="vid-avatar"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face" alt="doctor"></div>
+          <div class="vid-name">Dr. Rohit Sharma</div>
+          <div class="vid-spec">Cardiologist · AIIMS Delhi</div>
+          <div class="vid-ctrls">
+            <div class="vctrl">🎙️</div>
+            <div class="vctrl red" onclick="endCall()">📵</div>
+            <div class="vctrl">📷</div>
+            <div class="vctrl">🖥️</div>
+          </div>
+          <button class="vid-call-btn" onclick="startCall()">Start Video Call</button>
+        </div>
+        <div id="vlive" style="display:none;text-align:center;padding:20px;width:100%">
+          <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:12px;color:#9fe1cb">⏱ 00:03:24 &nbsp;|&nbsp; HD · Encrypted · Secure</div>
+          <div style="font-size:14px;color:#fff;font-weight:500;margin-bottom:14px">Connected with Dr. Rohit Sharma</div>
+          <div class="vid-ctrls">
+            <div class="vctrl">🎙️</div>
+            <div class="vctrl red" onclick="endCall()">📵</div>
+            <div class="vctrl">📷</div>
+            <div class="vctrl">💬</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:8px">Chat with doctor</div>
+        <div class="chat-box" id="chatbox">
+          <div class="cmsg"><strong>Dr. Rohit:</strong> Hello! How can I help you today?</div>
+          <div class="cmsg"><strong>You:</strong> I have been experiencing chest discomfort since yesterday.</div>
+          <div class="cmsg"><strong>Dr. Rohit:</strong> Can you describe the location and pain severity from 1–10?</div>
+        </div>
+        <div class="chat-row">
+          <input class="chat-in" id="cin" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="chat-go" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+    <div class="consult-sidebar">
+      <div class="sidebar-title">Available slots</div>
+      <div class="slot sel">
+        <div class="slot-row">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=80&h=80&fit=crop&crop=face" alt="doc">
+          <div>
+            <div class="slot-time">Today · 11:00 AM</div>
+            <div class="slot-doc">Dr. Rohit Sharma</div>
+            <div class="slot-sp">Cardiologist</div>
+          </div>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-row">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=80&h=80&fit=crop&crop=face" alt="doc">
+          <div>
+            <div class="slot-time">Today · 2:30 PM</div>
+            <div class="slot-doc">Dr. Ananya Patel</div>
+            <div class="slot-sp">General Physician</div>
+          </div>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-row">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=80&h=80&fit=crop&crop=face" alt="doc">
+          <div>
+            <div class="slot-time">Tomorrow · 9:00 AM</div>
+            <div class="slot-doc">Dr. Meera Krishnan</div>
+            <div class="slot-sp">Dermatologist</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#f0faf6;border-radius:10px;padding:12px;margin-top:8px;border:1px solid #9fe1cb">
+        <div style="font-size:12px;font-weight:600;color:#0d7a57;margin-bottom:5px">Last E-Prescription</div>
+        <div style="font-size:11px;color:#085041">Atorvastatin 10mg · Aspirin 75mg</div>
+        <div style="font-size:10px;color:#888;margin-top:3px">Issued Apr 14 · Dr. Rohit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PHARMACY ===== -->
+<div class="page" id="pg-pharmacy">
+  <div class="pharm-wrap">
+    <div class="pharm-banner">
+      <div class="pb-text">
+        <h3>Free delivery on orders above ₹299</h3>
+        <p>Medicines at your doorstep in 2–4 hours</p>
+      </div>
+      <img class="pb-img" src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f69a.png" alt="delivery">
+    </div>
+    <div class="pharm-layout">
+      <div>
+        <div class="search-row">
+          <input class="srch" placeholder="Search medicines, vitamins...">
+          <button class="cat-btn">💊 Tablets</button>
+          <button class="cat-btn">💉 Injectables</button>
+          <button class="cat-btn">🧴 Topical</button>
+        </div>
+        <div class="med-grid">
+          <div class="med-card">
+            <div class="med-img-area" style="background:#fff8f0">
+              <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f48a.png" style="width:38px;height:38px" alt="tab">
+              <span class="med-badge instock">In stock</span>
+            </div>
+            <div class="med-body">
+              <div class="med-name">Paracetamol 500mg</div>
+              <div class="med-type">Pain & Fever · Strip of 10</div>
+              <div class="med-footer"><span class="med-price">₹38</span><button class="add-btn" onclick="addCart('Paracetamol 500mg',38)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="med-card">
+            <div class="med-img-area" style="background:#f0f5ff">
+              <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f489.png" style="width:38px;height:38px" alt="syringe">
+              <span class="med-badge instock">In stock</span>
+            </div>
+            <div class="med-body">
+              <div class="med-name">Amoxicillin 250mg</div>
+              <div class="med-type">Antibiotic · Strip of 10</div>
+              <div class="med-footer"><span class="med-price">₹112</span><button class="add-btn" onclick="addCart('Amoxicillin 250mg',112)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="med-card">
+            <div class="med-img-area" style="background:#f0faf6">
+              <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1fa79.png" style="width:38px;height:38px" alt="bandage">
+              <span class="med-badge instock">In stock</span>
+            </div>
+            <div class="med-body">
+              <div class="med-name">Metformin 500mg</div>
+              <div class="med-type">Diabetes · Strip of 15</div>
+              <div class="med-footer"><span class="med-price">₹65</span><button class="add-btn" onclick="addCart('Metformin 500mg',65)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="med-card">
+            <div class="med-img-area" style="background:#fffbf0">
+              <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/2600.png" style="width:38px;height:38px" alt="vitamin">
+              <span class="med-badge instock">In stock</span>
+            </div>
+            <div class="med-body">
+              <div class="med-name">Vitamin D3 60K IU</div>
+              <div class="med-type">Supplement · 4 capsules</div>
+              <div class="med-footer"><span class="med-price">₹145</span><button class="add-btn" onclick="addCart('Vitamin D3 60K IU',145)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="med-card">
+            <div class="med-img-area" style="background:#fff5f5">
+              <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f927.png" style="width:38px;height:38px" alt="allergy">
+              <span class="med-badge lowstock">Low stock</span>
+            </div>
+            <div class="med-body">
+              <div class="med-name">Cetirizine 10mg</div>
+              <div class="med-type">Allergy · Strip of 10</div>
+              <div class="med-footer"><span class="med-price">₹29</span><button class="add-btn" onclick="addCart('Cetirizine 10mg',29)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="med-card">
+            <div class="med-img-area" style="background:#f5f0ff">
+              <img src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f9ea.png" style="width:38px;height:38px" alt="chemical">
+              <span class="med-badge instock">In stock</span>
+            </div>
+            <div class="med-body">
+              <div class="med-name">Omeprazole 20mg</div>
+              <div class="med-type">Acidity · Strip of 10</div>
+              <div class="med-footer"><span class="med-price">₹52</span><button class="add-btn" onclick="addCart('Omeprazole 20mg',52)">+ Add</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cart-box">
+          <div class="cart-hd">🛒 Cart &nbsp;<span id="ccount" style="font-size:11px;color:#888">(0 items)</span></div>
+          <div id="citems"><div style="text-align:center;padding:20px 0;font-size:12px;color:#aaa">Your cart is empty</div></div>
+          <div class="cart-total"><span>Total</span><span id="ctotal" style="color:#0d7a57">₹0</span></div>
+          <button class="co-btn">Checkout & Deliver</button>
+          <div class="delivery-tag">
+            <p>📦 Free delivery above ₹299</p>
+            <p>⏱ Delivery in 2–4 hours</p>
+            <p>🛡 100% genuine medicines</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EMERGENCY ===== -->
+<div class="page" id="pg-emergency">
+  <div class="emerg-wrap">
+    <div class="emerg-hero-band">
+      <h2>Emergency Medical Support</h2>
+      <p>Our response team is available 24/7. Tap SOS for immediate help.</p>
+      <div class="sos-ring" id="sosBtn" onclick="trigSOS()"><span class="sos-label">SOS</span></div>
+      <div class="sos-status" id="sosSt"></div>
+    </div>
+    <div class="emerg-grid">
+      <div class="emerg-card">
+        <div class="emerg-card-img"><img src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=120&h=120&fit=crop&crop=center" alt="ambulance"></div>
+        <h4>Ambulance</h4><p>Nearest available in ~8 min</p>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-card-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=120&h=120&fit=crop&crop=top" alt="emergency doctor"></div>
+        <h4>Emergency Doctor</h4><p>Video call in under 2 min</p>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-card-img"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=120&h=120&fit=crop&crop=center" alt="hospital"></div>
+        <h4>Nearest Hospital</h4><p>AIIMS Bhubaneswar · 3.2 km</p>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-card-icon" style="background:#fbeaf0"><span style="font-size:24px">🩸</span></div>
+        <h4>Blood Bank</h4><p>Check availability & request</p>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-card-icon" style="background:#e1f5ee"><span style="font-size:24px">💊</span></div>
+        <h4>Emergency Meds</h4><p>Critical drug delivery — 45 min</p>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-card-icon" style="background:#e6f1fb"><span style="font-size:24px">📞</span></div>
+        <h4>Helpline 1066</h4><p>National health emergency line</p>
+      </div>
+    </div>
+    <div class="emerg-status">
+      <div class="es-title">Live response status</div>
+      <div class="es-row"><div class="es-dot" style="background:#22c55e"></div><span class="es-label">Emergency doctors online</span><span class="es-val">12 available</span></div>
+      <div class="es-row"><div class="es-dot" style="background:#22c55e"></div><span class="es-label">Ambulance fleet nearby</span><span class="es-val">4 units</span></div>
+      <div class="es-row"><div class="es-dot" style="background:#e9a500"></div><span class="es-label">Average response time</span><span class="es-val">6 minutes</span></div>
+      <div class="es-row"><div class="es-dot" style="background:#22c55e"></div><span class="es-label">24/7 helpline status</span><span class="es-val">Active</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RECORDS ===== -->
+<div class="page" id="pg-records">
+  <div class="records-wrap">
+    <p class="page-hd">Health <em>Records</em></p>
+    <div class="vitals-banner">
+      <div class="vb-img"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=180&h=140&fit=crop" alt="health monitor"></div>
+      <div class="vb-content">
+        <h3>Ramesh Kumar · Last checkup Apr 18</h3>
+        <div class="vb-vitals">
+          <div class="vb-stat"><div class="vb-stat-n">118/76</div><div class="vb-stat-l">Blood Pressure</div></div>
+          <div class="vb-stat"><div class="vb-stat-n">72 bpm</div><div class="vb-stat-l">Heart Rate</div></div>
+          <div class="vb-stat"><div class="vb-stat-n">98.2°F</div><div class="vb-stat-l">Temperature</div></div>
+          <div class="vb-stat"><div class="vb-stat-n">98%</div><div class="vb-stat-l">SpO2</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="records-grid">
+      <div class="rec-card">
+        <div class="rec-hd"><span class="rec-title">Medical history</span><span class="rec-date">Updated Apr 2026</span></div>
+        <div class="tline"><div class="tdot"></div><div class="ttext"><strong>Type 2 Diabetes</strong><span>Diagnosed Jan 2023 · Controlled</span></div></div>
+        <div class="tline"><div class="tdot"></div><div class="ttext"><strong>Hypertension</strong><span>Diagnosed Mar 2022 · Managed</span></div></div>
+        <div class="tline"><div class="tdot"></div><div class="ttext"><strong>Appendectomy</strong><span>Surgery Oct 2019 · Resolved</span></div></div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-hd"><span class="rec-title">Current medications</span></div>
+        <div class="med-row"><span>Metformin 500mg</span><span>Twice daily</span></div>
+        <div class="med-row"><span>Amlodipine 5mg</span><span>Once daily</span></div>
+        <div class="med-row"><span>Atorvastatin 10mg</span><span>At bedtime</span></div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-hd"><span class="rec-title">Lab results</span><span class="rec-date">Apr 10</span></div>
+        <div class="lab-row"><span>HbA1c</span><span style="color:#0d7a57;font-weight:600">6.2% ✓ Normal</span></div>
+        <div class="lab-row"><span>CBC (Complete Blood Count)</span><span style="color:#0d7a57;font-weight:600">Normal ✓</span></div>
+        <div class="lab-row"><span>Lipid Profile (LDL)</span><span style="color:#ba7517;font-weight:600">⚠ Review</span></div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-hd"><span class="rec-title">Upcoming checkups</span></div>
+        <div class="tline"><div class="tdot" style="background:#7f77dd"></div><div class="ttext"><strong>Lipid follow-up</strong><span>May 5, 2026 · Fasting required</span></div></div>
+        <div class="tline"><div class="tdot" style="background:#7f77dd"></div><div class="ttext"><strong>Diabetes review</strong><span>May 10, 2026 · Dr. Rohit</span></div></div>
+        <div class="tline"><div class="tdot" style="background:#7f77dd"></div><div class="ttext"><strong>Annual health package</strong><span>Jun 2026 · Full body checkup</span></div></div>
+      </div>
+    </div>
+    <div class="ai-card">
+      <div class="ai-icon">🤖</div>
+      <div class="ai-body">
+        <h4>AI Health Summary</h4>
+        <p>Your diabetes is well-controlled (HbA1c 6.2%). Blood pressure is within normal range. Lipid profile from March shows elevated LDL — a follow-up is recommended before May 10. Next suggested checkup: <strong style="color:#9fe1cb">May 10, 2026</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PLANS ===== -->
+<div class="page" id="pg-plans">
+  <div class="plans-wrap">
+    <div class="plans-banner">
+      <div class="plans-banner-text">
+        <h2>Health Subscription Plans</h2>
+        <p>Choose a plan that takes care of you and your family, all year long.</p>
+      </div>
+      <img class="plans-banner-img" src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/72x72/1f3e5.png" alt="hospital">
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <span class="plan-icon">🌱</span>
+        <div class="plan-name">Basic</div>
+        <div class="plan-amt">₹299 <span style="font-size:14px;font-family:'DM Sans',sans-serif;color:#888">/ mo</span></div>
+        <div class="plan-per">or ₹2,999/year</div>
+        <span class="plan-save">Save 16%</span>
+        <ul class="plan-feats">
+          <li><div class="plan-check">✓</div>2 video consultations/month</li>
+          <li><div class="plan-check">✓</div>E-prescription access</li>
+          <li><div class="plan-check">✓</div>5% pharmacy discount</li>
+          <li><div class="plan-check">✓</div>Health records storage</li>
+          <li><div class="plan-check">✓</div>Basic emergency support</li>
+        </ul>
+        <button class="plan-cta out">Get Basic</button>
+      </div>
+      <div class="plan-card feat">
+        <div class="plan-top-badge">Most Popular</div>
+        <span class="plan-icon">💎</span>
+        <div class="plan-name">Care+</div>
+        <div class="plan-amt">₹699 <span style="font-size:14px;font-family:'DM Sans',sans-serif;color:#888">/ mo</span></div>
+        <div class="plan-per">or ₹6,999/year</div>
+        <span class="plan-save">Save 17%</span>
+        <ul class="plan-feats">
+          <li><div class="plan-check">✓</div>10 video consultations/month</li>
+          <li><div class="plan-check">✓</div>Specialist access included</li>
+          <li><div class="plan-check">✓</div>15% pharmacy discount</li>
+          <li><div class="plan-check">✓</div>Lab test home collection</li>
+          <li><div class="plan-check">✓</div>24/7 emergency support</li>
+          <li><div class="plan-check">✓</div>Family add-on (2 members)</li>
+          <li><div class="plan-check">✓</div>Mental health sessions (2/mo)</li>
+        </ul>
+        <button class="plan-cta fill">Get Care+</button>
+      </div>
+      <div class="plan-card">
+        <span class="plan-icon">👑</span>
+        <div class="plan-name">Premium Family</div>
+        <div class="plan-amt">₹1,499 <span style="font-size:14px;font-family:'DM Sans',sans-serif;color:#888">/ mo</span></div>
+        <div class="plan-per">or ₹14,999/year</div>
+        <span class="plan-save">Save 17%</span>
+        <ul class="plan-feats">
+          <li><div class="plan-check">✓</div>Unlimited consultations</li>
+          <li><div class="plan-check">✓</div>All specialist categories</li>
+          <li><div class="plan-check">✓</div>25% pharmacy discount</li>
+          <li><div class="plan-check">✓</div>Monthly health checkup</li>
+          <li><div class="plan-check">✓</div>Priority emergency response</li>
+          <li><div class="plan-check">✓</div>Family plan (up to 6 members)</li>
+          <li><div class="plan-check">✓</div>Dedicated health manager</li>
+          <li><div class="plan-check">✓</div>Annual insurance benefit</li>
+        </ul>
+        <button class="plan-cta out">Get Premium</button>
+      </div>
+    </div>
+    <div class="current-plan">
+      <div class="cp-badge"><div class="cp-badge-name">CARE+</div><div class="cp-badge-icon">💎</div></div>
+      <div class="cp-body">
+        <div class="cp-title">Your current plan — Care+ · Active</div>
+        <div class="cp-sub">Renews May 20, 2026 · ₹699/month</div>
+        <div class="prog-lbl" style="margin-bottom:4px"><span>Consultations used</span><span>6 / 10</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div>
+        <div class="prog-lbl" style="margin-top:8px;margin-bottom:4px"><span>Pharmacy savings this month</span><span>₹342</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:45%;background:#7f77dd"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('on');
+  const map={home:0,consult:1,pharmacy:2,records:3,plans:4};
+  const btns=document.querySelectorAll('.nav-btn');
+  if(map[id]!==undefined)btns[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+function startCall(){
+  document.getElementById('vpre').style.display='none';
+  document.getElementById('vlive').style.display='block';
+  document.getElementById('lpill').classList.add('show');
+  document.getElementById('vbox').style.background='linear-gradient(145deg,#062e1e,#0d7a57)';
+}
+function endCall(){
+  document.getElementById('vpre').style.display='block';
+  document.getElementById('vlive').style.display='none';
+  document.getElementById('lpill').classList.remove('show');
+  document.getElementById('vbox').style.background='';
+}
+function sendMsg(){
+  const i=document.getElementById('cin');
+  const t=i.value.trim();if(!t)return;
+  const b=document.getElementById('chatbox');
+  const d=document.createElement('div');d.className='cmsg';
+  d.innerHTML='<strong>You:</strong> '+t;
+  b.appendChild(d);b.scrollTop=b.scrollHeight;i.value='';
+}
+let cart=[];
+function addCart(n,p){cart.push({n,p});renderCart();}
+function rmCart(i){cart.splice(i,1);renderCart();}
+function renderCart(){
+  const el=document.getElementById('citems');
+  const cc=document.getElementById('ccount');
+  const ct=document.getElementById('ctotal');
+  cc.textContent='('+cart.length+' item'+(cart.length!==1?'s':'')+')';
+  if(!cart.length){el.innerHTML='<div style="text-align:center;padding:20px 0;font-size:12px;color:#aaa">Your cart is empty</div>';ct.textContent='₹0';return;}
+  let s=0;
+  el.innerHTML=cart.map((c,i)=>{s+=c.p;return`<div class="cart-item"><span class="ci-name">${c.n}</span><span class="ci-price">₹${c.p}</span><button class="ci-rm" onclick="rmCart(${i})">✕</button></div>`;}).join('');
+  ct.textContent='₹'+s;
+}
+function trigSOS(){
+  const b=document.getElementById('sosBtn');
+  const s=document.getElementById('sosSt');
+  b.classList.add('pulse');
+  s.textContent='Locating you... connecting emergency team...';
+  setTimeout(()=>{s.textContent='✓ Emergency team alerted — help on the way (ETA ~6 min)';},2200);
+}
+document.querySelectorAll('.slot').forEach(s=>{
+  s.addEventListener('click',function(){
+    document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));
+    this.classList.add('sel');
+  });
+});
+</script>
